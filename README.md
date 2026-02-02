@@ -54,3 +54,9 @@ Your task is to write unit tests for the `SmsEncoder` methods. Please cover the 
 - Invalid input
 
 Please write similar tests for the decode method.
+
+## Test Method Naming
+
+- Use simple method names that clearly indicate the purpose of each test.
+- Method names should include the method being tested (encode or decode).
+- Add `@DisplayName` annotation to provide a more descriptive name for each test case.
