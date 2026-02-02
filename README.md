@@ -1,25 +1,24 @@
 # Introduction
 
-Early phones with 3x4 numeric keypads often used the following method to input text:
+Early mobile phones with 3x4 numeric keypads used the following method to input text:
 
-The keys have a certain number of letters associated with them.
-Selecting a letter consists of the user pressing the appropriate key as many times as the letter's index is on the key.
+Each key has several letters associated with it.
+To select a letter, the user presses the corresponding key as many times as the letter's position on that key.
 
-The letter selection is committed when one of the following happens:
+A letter selection is confirmed when one of the following occurs:
 
-*   The user starts entering a letter on a different key.
-*   A certain amount of time has elapsed.
+*   The user starts entering a letter using a different key.
+*   A certain amount of time passes without any input.
 
-## Mobile phone keypad
+## Mobile Phone Keypad
 
-See the table of standard keypad below.
+See the standard keypad layout below.
 
 ![](https://raw.githubusercontent.com/epam-java-cre/exercise-specification-images/main/unit-testing-sms/phone-keypad.png)
 
-
 ## Examples
 
-Example encoded input sequences and their corresponding decoded messages:
+Below are example input sequences and their corresponding decoded messages:
  
 | Text | Keycodes |
 |------|----------|
@@ -27,7 +26,7 @@ Example encoded input sequences and their corresponding decoded messages:
 | java | 528882   |
 | bar  | 22 2777  |
 
-## Example console input and output
+## Example Console Input and Output
 
     Please enter plaintext: java
     plaintext: java
@@ -36,21 +35,21 @@ Example encoded input sequences and their corresponding decoded messages:
 
 ## Implementation 
 
-`SmsEncoder` class defines two methods:
+The `SmsEncoder` class defines two methods:
 
-- `String encode(String plaintext)` - encodes the text passed as parameter;
-   throws `IllegalArgumentException` if the text contains a character that can not be coded.
-   Valid characters are English lowercase characters ('a'-'z'). Invalid character example: 'é'.
-- `String decode(String ciphertext)` - decodes the SMS keycodes;
-  throws `IllegalArgumentException` if the text contains characters that can not be recognized as keys.
+- `String encode(String plaintext)` - Encodes the given text.
+   Throws `IllegalArgumentException` if the text contains a character that cannot be encoded.
+   Valid characters are English lowercase letters ('a'-'z'). Invalid example: 'é'.
+- `String decode(String ciphertext)` - Decodes the SMS keycodes.
+  Throws `IllegalArgumentException` if the input contains characters that cannot be recognized as keys.
 
 # Task
 
-Your task is to write unit test for the `SmsEncoder` methods. Please cover the following cases
-- Encoding of character that is mapped to single key ('a' -> 2)
-- Encoding of character that is mapped to double key ('b' -> 22)
-- Encoding of multiple characters
-- Encoding of multiple characters that are mapped to the same key, so requires space in the encoded text
+Your task is to write unit tests for the `SmsEncoder` methods. Please cover the following cases:
+- Encoding a character mapped to a single key ('a' -> 2)
+- Encoding a character mapped to a double key ('b' -> 22)
+- Encoding multiple characters
+- Encoding multiple characters that are mapped to the same key, requiring a space in the encoded text
 - Empty input
 - Invalid input
 
